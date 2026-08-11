@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Quiz Website</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="loader-panel">
+      <h1>JSON Quiz Website</h1>
+      <p>Paste your quiz questions in JSON format, then load the quiz. After finishing, you will see your score and the correct answers.</p>
+      <textarea id="quiz-json" placeholder='Paste quiz JSON here. Use format: [{"question":"...","options":["...","..."],"answer":0}]'></textarea>
+      <div class="buttons-row">
+        <button id="load-quiz-btn">Load Quiz</button>
+        <button id="sample-quiz-btn">Load Sample Quiz</button>
+      </div>
+      <p class="help-text">You can use a numeric answer index or the exact answer text. Example: <code>{"question":"What is 2 + 2?","options":["3","4","5"],"answer":1}</code></p>
+      <p id="message" class="message"></p>
+    </div>
+
+    <div class="quiz-container hidden">
+      <div class="quiz-header">
+        <p id="question-number"></p>
+        <p id="score"></p>
+      </div>
+      <h2 id="question"></h2>
+      <div id="options" class="options"></div>
+      <div class="quiz-actions">
+        <button id="next-btn" disabled>Next</button>
+        <button id="restart-btn" class="secondary hidden">Restart Quiz</button>
+      </div>
+    </div>
+
+    <div id="results" class="results-panel hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
